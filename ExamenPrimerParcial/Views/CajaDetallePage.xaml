@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:ExamenPrimerParcial.Models"
+             x:Class="ExamenPrimerParcial.Views.CajaDetallePage"
+             BackgroundColor="{StaticResource Fondo}"
+             Title="Caja">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0,0,0,24">
+
+            <Border Style="{StaticResource Cabecera}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="Etiqueta" TextColor="#D9CCEB" FontSize="11" CharacterSpacing="2"
+                                   TextTransform="Uppercase" FontFamily="OpenSansSemibold" />
+                            <Label x:Name="LblCodigoCabecera" TextColor="White" FontSize="22"
+                                   FontFamily="OpenSansSemibold" CharacterSpacing="1" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" Style="{StaticResource ChipCabecera}">
+                            <Label x:Name="LblEstado" TextColor="White" FontSize="12" FontFamily="OpenSansSemibold"
+                                   CharacterSpacing="1" />
+                        </Border>
+                    </Grid>
+
+                    <Label Text="Ranuras de la caja" TextColor="#D9CCEB" FontSize="11" CharacterSpacing="2"
+                           TextTransform="Uppercase" FontFamily="OpenSansSemibold" />
+                    <FlexLayout x:Name="Ranuras" Wrap="Wrap" JustifyContent="Start" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Border Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                            <VerticalStackLayout>
+                                <Label x:Name="LblNumBonches" Text="0 / 4" Style="{StaticResource IndicadorClaro}" />
+                                <Label Text="bonches" Style="{StaticResource IndicadorClaroTitulo}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                            <VerticalStackLayout>
+                                <Label x:Name="LblTotalTallos" Text="0" Style="{StaticResource IndicadorClaro}" />
+                                <Label Text="tallos" Style="{StaticResource IndicadorClaroTitulo}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                            <VerticalStackLayout>
+                                <Label x:Name="LblNumVariedades" Text="0" Style="{StaticResource IndicadorClaro}" />
+                                <Label Text="variedades" Style="{StaticResource IndicadorClaroTitulo}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="LblVariedades" TextColor="White" FontSize="13" />
+                    <Label x:Name="LblRechazados" TextColor="#FFC9D4" FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Padding="16,0" Spacing="10">
+
+                <Border x:Name="AvisoCerrada" IsVisible="False" Style="{StaticResource Tarjeta}"
+                        BackgroundColor="{StaticResource LilaClaro}" Margin="0,16,0,0">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <Border Stroke="{StaticResource MoradoMedio}" StrokeThickness="2" StrokeShape="RoundRectangle 6"
+                                Padding="8,2" Rotation="-10" VerticalOptions="Center">
+                            <Label Text="CERRADA" FontSize="12" CharacterSpacing="2" FontFamily="OpenSansSemibold"
+                                   TextColor="{StaticResource MoradoMedio}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Solo lectura" FontFamily="OpenSansSemibold" TextColor="{StaticResource MoradoOscuro}" />
+                            <Label x:Name="LblFechaCierre" FontSize="12" TextColor="{StaticResource TextoSuave}" />
+                            <Label Text="Para modificarla debe reabrirla indicando el motivo." FontSize="12"
+                                   TextColor="{StaticResource TextoSuave}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="AvisoReapertura" IsVisible="False" Style="{StaticResource Tarjeta}"
+                        BackgroundColor="{StaticResource AmbarClaro}" Margin="0,16,0,0">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Label Text="↺" FontSize="26" TextColor="{StaticResource Ambar}" VerticalOptions="Center" />
+                        <Label Grid.Column="1" x:Name="LblReapertura" FontSize="12" TextColor="#6B4A12" />
+                    </Grid>
+                </Border>
+
+                <Label Text="Datos de la caja" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Cliente" Style="{StaticResource Campo}" />
+                        <Border Style="{StaticResource Capsula}">
+                            <Entry x:Name="EntCliente" Placeholder="Ej. Distribuidora La Floresta" />
+                        </Border>
+
+                        <Label Text="Tipo de caja" Style="{StaticResource Campo}" />
+                        <Border Style="{StaticResource Capsula}">
+                            <Picker x:Name="PkTipo" Title="Seleccione QB o HB" SelectedIndexChanged="OnTipoCambiado" />
+                        </Border>
+                        <Label x:Name="LblTipoAyuda" FontSize="11" TextColor="{StaticResource TextoSuave}" Margin="4,0,0,0" />
+
+                        <Label Text="Código de etiqueta" Style="{StaticResource Campo}" />
+                        <Border Style="{StaticResource Capsula}">
+                            <Entry x:Name="EntCodigo" Placeholder="Ej. CJ-001" />
+                        </Border>
+
+                        <Button x:Name="BtnGuardar" Text="Guardar datos" Clicked="OnGuardarClicked" Margin="0,12,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <Label Text="Bonches" Style="{StaticResource Seccion}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" x:Name="BtnAgregar" Text="+ Agregar bonche"
+                            BackgroundColor="{StaticResource Violeta}" Clicked="OnAgregarBoncheClicked"
+                            FontSize="13" Padding="16,0" HeightRequest="40" MinimumHeightRequest="40" />
+                </Grid>
+
+                <VerticalStackLayout x:Name="ListaBonches" Spacing="10">
+                    <BindableLayout.EmptyView>
+                        <Border Style="{StaticResource Tarjeta}" StrokeDashArray="4,3" Stroke="{StaticResource Lila}"
+                                StrokeThickness="1.5" BackgroundColor="Transparent">
+                            <Label Text="La caja aún no tiene bonches." HorizontalTextAlignment="Center"
+                                   TextColor="{StaticResource TextoSuave}" />
+                        </Border>
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Bonche">
+                            <Border Style="{StaticResource Tarjeta}" Padding="12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnBoncheTapped" />
+                                </Border.GestureRecognizers>
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding Rechazado}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{StaticResource RojoClaro}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="12">
+                                    <Border WidthRequest="56" HeightRequest="56" StrokeShape="RoundRectangle 28"
+                                            StrokeThickness="3" Stroke="White" BackgroundColor="{Binding ColorVariedad}"
+                                            VerticalOptions="Center">
+                                        <VerticalStackLayout VerticalOptions="Center" Spacing="-4">
+                                            <Label Text="{Binding LongitudCm}" FontSize="17" FontFamily="OpenSansSemibold"
+                                                   HorizontalTextAlignment="Center" TextColor="{Binding TextoVariedad}" />
+                                            <Label Text="cm" FontSize="9" HorizontalTextAlignment="Center"
+                                                   TextColor="{Binding TextoVariedad}" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                        <Label Text="{Binding VariedadNombre}" FontFamily="OpenSansSemibold" FontSize="15"
+                                               TextColor="{StaticResource MoradoOscuro}" />
+                                        <Label Text="{Binding Detalle}" FontSize="12" TextColor="{StaticResource TextoSuave}" />
+                                        <Label Text="{Binding EstadoTexto}" FontSize="11" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource Verde}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Rechazado}" Value="True">
+                                                    <Setter Property="TextColor" Value="{StaticResource Rojo}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Center">
+                                        <Label Text="{Binding Tallos}" FontSize="22" FontFamily="OpenSansSemibold"
+                                               HorizontalTextAlignment="Center" TextColor="{StaticResource Morado}" />
+                                        <Label Text="tallos" FontSize="10" HorizontalTextAlignment="Center"
+                                               TextColor="{StaticResource TextoSuave}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label x:Name="LblMensajeCierre" Style="{StaticResource MensajeError}" IsVisible="False"
+                       HorizontalTextAlignment="Center" Margin="0,8,0,0" />
+                <Button x:Name="BtnCerrar" Text="Cerrar caja" Clicked="OnCerrarClicked" Style="{StaticResource BotonExito}" Margin="0,8,0,0" />
+                <Button x:Name="BtnReabrir" Text="Reabrir caja" Clicked="OnReabrirClicked" Margin="0,8,0,0" />
+                <Button x:Name="BtnEliminar" Text="Eliminar caja" Clicked="OnEliminarClicked" Style="{StaticResource BotonPeligro}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

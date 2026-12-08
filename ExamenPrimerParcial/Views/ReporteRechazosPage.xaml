@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:ExamenPrimerParcial.Models"
+             x:Class="ExamenPrimerParcial.Views.ReporteRechazosPage"
+             BackgroundColor="{StaticResource Fondo}"
+             Title="Reporte de rechazos">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0,0,0,24">
+
+            <Border Style="{StaticResource Cabecera}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Control de calidad" TextColor="#D9CCEB" FontSize="11" CharacterSpacing="2"
+                           TextTransform="Uppercase" FontFamily="OpenSansSemibold" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <Border WidthRequest="104" HeightRequest="104" StrokeShape="RoundRectangle 52"
+                                Stroke="#66FFFFFF" StrokeThickness="6" BackgroundColor="#22FFFFFF">
+                            <VerticalStackLayout VerticalOptions="Center" Spacing="-4">
+                                <Label x:Name="LblPorcentaje" Text="0 %" FontSize="24" FontFamily="OpenSansSemibold"
+                                       TextColor="White" HorizontalTextAlignment="Center" />
+                                <Label Text="rechazo" FontSize="11" TextColor="#D9CCEB" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Border Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Bonches rechazados" TextColor="#D9CCEB" FontSize="12" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" x:Name="LblTotal" Text="0" TextColor="White" FontSize="18"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="Tallos perdidos" TextColor="#D9CCEB" FontSize="12" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" x:Name="LblTallos" Text="0" TextColor="White" FontSize="18"
+                                           FontFamily="OpenSansSemibold" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 22" Padding="14,0">
+                        <Picker x:Name="PkFiltro" Title="Todas las causas" SelectedIndexChanged="OnFiltroCambiado"
+                                TextColor="{StaticResource MoradoOscuro}" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Padding="16,0" Spacing="10">
+                <Label Text="Por causa" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout x:Name="ListaCausas" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:GrupoConteo">
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nombre}" FontSize="13" TextColor="{StaticResource MoradoOscuro}" />
+                                        <Label Grid.Column="1" Text="{Binding Texto}" FontSize="12" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource Rojo}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Proporcion}" ProgressColor="{StaticResource Rojo}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Por variedad" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout x:Name="ListaVariedades" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:GrupoConteo">
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nombre}" FontSize="13" TextColor="{StaticResource MoradoOscuro}" />
+                                        <Label Grid.Column="1" Text="{Binding Texto}" FontSize="12" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource Violeta}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Proporcion}" ProgressColor="{StaticResource Violeta}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Por cosechador" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout x:Name="ListaCosechadores" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="m:GrupoConteo">
+                                <VerticalStackLayout Spacing="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Nombre}" FontSize="13" TextColor="{StaticResource MoradoOscuro}" />
+                                        <Label Grid.Column="1" Text="{Binding Texto}" FontSize="12" FontFamily="OpenSansSemibold"
+                                               TextColor="{StaticResource MoradoMedio}" />
+                                    </Grid>
+                                    <ProgressBar Progress="{Binding Proporcion}" ProgressColor="{StaticResource MoradoMedio}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Detalle de bonches rechazados" Style="{StaticResource Seccion}" />
+                <VerticalStackLayout x:Name="ListaDetalle" Spacing="10">
+                    <BindableLayout.EmptyView>
+                        <Border Style="{StaticResource Tarjeta}">
+                            <Label Text="No hay bonches rechazados. 🌹" HorizontalTextAlignment="Center"
+                                   TextColor="{StaticResource TextoSuave}" />
+                        </Border>
+                    </BindableLayout.EmptyView>
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="m:Bonche">
+                            <Border Style="{StaticResource Tarjeta}" Padding="0">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRechazoTapped" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="6,*">
+                                    <BoxView Color="{StaticResource Rojo}" />
+                                    <Grid Grid.Column="1" Padding="14,12" ColumnDefinitions="*,Auto" RowSpacing="2"
+                                          RowDefinitions="Auto,Auto,Auto,Auto">
+                                        <Label Text="{Binding VariedadNombre}" FontFamily="OpenSansSemibold" FontSize="15"
+                                               TextColor="{StaticResource MoradoOscuro}" />
+                                        <Border Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource RojoClaro}">
+                                            <Label Text="{Binding CausaRechazo}" FontSize="11" FontFamily="OpenSansSemibold"
+                                                   TextColor="{StaticResource Rojo}" />
+                                        </Border>
+                                        <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Medidas}" FontSize="12"
+                                               TextColor="{StaticResource MoradoMedio}" />
+                                        <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding Detalle}" FontSize="12"
+                                               TextColor="{StaticResource TextoSuave}" />
+                                        <Label Grid.Row="3" Grid.ColumnSpan="2" FontSize="11" TextColor="{StaticResource Lila}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Caja " />
+                                                    <Span Text="{Binding CajaCodigo}" />
+                                                    <Span Text=" · " />
+                                                    <Span Text="{Binding CajaCliente}" />
+                                                    <Span Text=" · " />
+                                                    <Span Text="{Binding FechaRegistro, StringFormat='{0:dd/MM/yyyy HH:mm}'}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

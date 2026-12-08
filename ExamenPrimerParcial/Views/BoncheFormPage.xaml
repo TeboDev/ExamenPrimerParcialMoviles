@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:ExamenPrimerParcial.Models"
+             x:Class="ExamenPrimerParcial.Views.BoncheFormPage"
+             BackgroundColor="{StaticResource Fondo}"
+             Title="Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="0,0,0,24">
+
+            <Border Style="{StaticResource Cabecera}" Padding="20,12,20,22">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Caja destino" TextColor="#D9CCEB" FontSize="11" CharacterSpacing="2"
+                           TextTransform="Uppercase" FontFamily="OpenSansSemibold" />
+                    <Label x:Name="LblCaja" TextColor="White" FontSize="16" FontFamily="OpenSansSemibold" />
+                    <Border Style="{StaticResource ChipCabecera}" Padding="12,6" Margin="0,6,0,0">
+                        <Label x:Name="LblCupo" FontSize="12" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Padding="16,0" Spacing="10">
+
+                <Border x:Name="AvisoCerrada" IsVisible="False" Style="{StaticResource Tarjeta}"
+                        BackgroundColor="{StaticResource LilaClaro}" Margin="0,16,0,0">
+                    <Label Text="La caja está cerrada. Este bonche es de solo lectura; reabra la caja para modificarlo."
+                           FontSize="13" TextColor="{StaticResource MoradoOscuro}" />
+                </Border>
+
+                <Label Text="① Origen" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Variedad" Style="{StaticResource Campo}" />
+                        <Border Style="{StaticResource Capsula}">
+                            <Picker x:Name="PkVariedad" Title="Seleccione la variedad"
+                                    ItemDisplayBinding="{Binding Descripcion, x:DataType=m:Variedad}"
+                                    SelectedIndexChanged="OnCampoCambiado" />
+                        </Border>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Bloque" Style="{StaticResource Campo}" />
+                                <Border Style="{StaticResource Capsula}">
+                                    <Entry x:Name="EntBloque" Placeholder="Ej. B12" TextChanged="OnCampoCambiado" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Cosechador" Style="{StaticResource Campo}" />
+                                <Border Style="{StaticResource Capsula}">
+                                    <Entry x:Name="EntCosechador" Placeholder="Ej. María" TextChanged="OnCampoCambiado" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="② Medida" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Longitud (cm)" Style="{StaticResource Campo}" />
+                            <Border Style="{StaticResource Capsula}">
+                                <Entry x:Name="EntLongitud" Keyboard="Numeric" Placeholder="Ej. 60" TextChanged="OnCampoCambiado" />
+                            </Border>
+                            <Stepper x:Name="StpLongitud" Minimum="0" Maximum="150" Increment="10"
+                                     ValueChanged="OnStepperCambiado" HorizontalOptions="Start" />
+                            <Label x:Name="LblRango" FontSize="11" TextColor="{StaticResource TextoSuave}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="6">
+                            <Border WidthRequest="96" HeightRequest="96" StrokeShape="RoundRectangle 48"
+                                    StrokeThickness="0" Background="{StaticResource Degradado}">
+                                <VerticalStackLayout VerticalOptions="Center" Spacing="-6">
+                                    <Label x:Name="LblTallos" Text="25" FontSize="34" FontFamily="OpenSansSemibold"
+                                           TextColor="White" HorizontalTextAlignment="Center" />
+                                    <Label Text="tallos" FontSize="11" TextColor="#D9CCEB" HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Label Text="20 si mide 80 cm o más" FontSize="10" WidthRequest="96"
+                                   HorizontalTextAlignment="Center" TextColor="{StaticResource TextoSuave}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="③ Calidad" Style="{StaticResource Seccion}" />
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout VerticalOptions="Center">
+                                <Label Text="Rechazado en control de calidad" FontFamily="OpenSansSemibold"
+                                       TextColor="{StaticResource MoradoOscuro}" />
+                                <Label Text="Los rechazados no ocupan cupo en la caja." FontSize="11"
+                                       TextColor="{StaticResource TextoSuave}" />
+                            </VerticalStackLayout>
+                            <Switch Grid.Column="1" x:Name="SwRechazado" Toggled="OnRechazadoToggled"
+                                    OnColor="{StaticResource Rojo}" ThumbColor="White" />
+                        </Grid>
+                        <VerticalStackLayout x:Name="PanelRechazo" IsVisible="False" Spacing="4">
+                            <Label Text="Causa del rechazo" Style="{StaticResource Campo}" />
+                            <Border Style="{StaticResource Capsula}">
+                                <Picker x:Name="PkCausa" Title="Seleccione la causa" SelectedIndexChanged="OnCausaCambiada" />
+                            </Border>
+                            <Border Style="{StaticResource Capsula}" IsVisible="{Binding IsVisible, Source={x:Reference EntCausaOtra}, x:DataType=Entry}">
+                                <Entry x:Name="EntCausaOtra" Placeholder="Describa la causa" IsVisible="False"
+                                       TextChanged="OnCampoCambiado" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="CajaErrores" IsVisible="{Binding IsVisible, Source={x:Reference LblErrores}, x:DataType=Label}"
+                        Style="{StaticResource Tarjeta}" BackgroundColor="{StaticResource RojoClaro}" Margin="0,8,0,0">
+                    <Label x:Name="LblErrores" Style="{StaticResource MensajeError}" IsVisible="False" />
+                </Border>
+
+                <Button x:Name="BtnGuardar" Text="Guardar bonche" Clicked="OnGuardarClicked" Margin="0,10,0,0" />
+                <Button x:Name="BtnEliminar" Text="Eliminar bonche" Clicked="OnEliminarClicked"
+                        Style="{StaticResource BotonPeligro}" IsVisible="False" />
+                <Button Text="Volver" Clicked="OnVolverClicked" Style="{StaticResource BotonSecundario}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

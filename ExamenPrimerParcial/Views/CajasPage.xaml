@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:ExamenPrimerParcial.Models"
+             x:Class="ExamenPrimerParcial.Views.CajasPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Fondo}"
+             Title="Cajas">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Style="{StaticResource Cabecera}">
+            <VerticalStackLayout Spacing="14">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Postcosecha" TextColor="#D9CCEB" FontSize="11"
+                               CharacterSpacing="2" TextTransform="Uppercase" FontFamily="OpenSansSemibold" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="Rechazos" Style="{StaticResource BotonChip}" Clicked="OnReporteClicked" />
+                    <Button Grid.Column="2" Text="Variedades" Style="{StaticResource BotonChip}" Clicked="OnVariedadesClicked" />
+                </Grid>
+
+                <VerticalStackLayout Spacing="0">
+                    <Label Text="Cajas de exportación" TextColor="White" FontSize="28" FontFamily="OpenSansSemibold" />
+                    <Label x:Name="LblFecha" TextColor="#D9CCEB" FontSize="13" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Border Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblArmando" Text="0" Style="{StaticResource IndicadorClaro}" />
+                            <Label Text="armando" Style="{StaticResource IndicadorClaroTitulo}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblCerradas" Text="0" Style="{StaticResource IndicadorClaro}" />
+                            <Label Text="cerradas" Style="{StaticResource IndicadorClaroTitulo}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource ChipCabecera}" HorizontalOptions="Fill">
+                        <VerticalStackLayout>
+                            <Label x:Name="LblTallos" Text="0" Style="{StaticResource IndicadorClaro}" />
+                            <Label Text="tallos listos" Style="{StaticResource IndicadorClaroTitulo}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 24" Padding="4,0">
+                    <SearchBar x:Name="Buscador" Placeholder="Buscar por cliente o etiqueta"
+                               TextChanged="OnBuscarTextChanged" BackgroundColor="Transparent"
+                               CancelButtonColor="{StaticResource Morado}" />
+                </Border>
+                <Label Text="App desarrollada por Christopher Carrion" FontSize="10" Margin="0,-4,0,0"
+                       HorizontalTextAlignment="Center" TextColor="#BFA9DD" />
+            </VerticalStackLayout>
+        </Border>
+
+        <CollectionView Grid.Row="1" x:Name="ListaCajas" SelectionMode="Single"
+                        SelectionChanged="OnCajaSeleccionada" Margin="16,14,16,0"
+                        BackgroundColor="Transparent">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="14" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24,40" Spacing="10" BackgroundColor="{StaticResource Fondo}">
+                    <Label Text="📦" FontSize="48" HorizontalTextAlignment="Center" />
+                    <Label Text="Todavía no hay cajas" FontSize="18" FontFamily="OpenSansSemibold"
+                           HorizontalTextAlignment="Center" TextColor="{StaticResource Morado}" />
+                    <Label Text="Toque el botón + para empezar a empacar."
+                           HorizontalTextAlignment="Center" TextColor="{StaticResource TextoSuave}" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Caja">
+                    <Border Style="{StaticResource Tarjeta}" Padding="0">
+                        <Grid ColumnDefinitions="78,*">
+                            <Border Background="{StaticResource Degradado}" StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20,0,20,0">
+                                <VerticalStackLayout VerticalOptions="Center" Spacing="0">
+                                    <Label Text="{Binding TipoCaja}" TextColor="White" FontSize="24"
+                                           FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding TipoNombre}" TextColor="#D9CCEB" FontSize="10"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <Grid Grid.Column="1" Padding="14,12" RowSpacing="4"
+                                  RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto">
+                                <Label Grid.ColumnSpan="2" Text="{Binding CodigoEtiqueta}" FontSize="15" FontFamily="OpenSansSemibold"
+                                       CharacterSpacing="1" TextColor="{StaticResource MoradoOscuro}" />
+                                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Chip}" BackgroundColor="{StaticResource VerdeClaro}"
+                                        IsVisible="{Binding EstaArmando}">
+                                    <Label Text="ARMANDO" FontSize="10" CharacterSpacing="1" TextColor="{StaticResource Verde}"
+                                           FontFamily="OpenSansSemibold" />
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="1" IsVisible="{Binding EstaCerrada}"
+                                        Stroke="{StaticResource MoradoMedio}" StrokeThickness="2"
+                                        StrokeShape="RoundRectangle 6" Padding="8,2" Rotation="-12"
+                                        VerticalOptions="Center">
+                                    <Label Text="CERRADA" FontSize="12" CharacterSpacing="2" FontFamily="OpenSansSemibold"
+                                           TextColor="{StaticResource MoradoMedio}" />
+                                </Border>
+                                <Label Grid.Row="1" Text="{Binding Cliente}" FontSize="14" TextColor="{StaticResource TextoSuave}" />
+                                <ProgressBar Grid.Row="2" Grid.ColumnSpan="2" Progress="{Binding Ocupacion}"
+                                             ProgressColor="{StaticResource Violeta}" Margin="0,6,0,0" />
+                                <Label Grid.Row="3" Grid.ColumnSpan="2" Text="{Binding ResumenLista}" FontSize="12"
+                                       TextColor="{StaticResource MoradoOscuro}" />
+                                <Label Grid.Row="4" Grid.ColumnSpan="2" Text="{Binding FechaTexto}" FontSize="10"
+                                       TextColor="{StaticResource Lila}" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="+" FontSize="30" Padding="0" WidthRequest="64" HeightRequest="64"
+                CornerRadius="32" HorizontalOptions="End" VerticalOptions="End" Margin="0,0,22,26"
+                BackgroundColor="{StaticResource Violeta}" Clicked="OnNuevaCajaClicked"
+                SemanticProperties.Description="Nueva caja">
+            <Button.Shadow>
+                <Shadow Brush="#4A1F73" Opacity="0.35" Radius="16" Offset="0,8" />
+            </Button.Shadow>
+        </Button>
+    </Grid>
+</ContentPage>
