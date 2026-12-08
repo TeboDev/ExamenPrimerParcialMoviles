@@ -1,7 +1,8 @@
 # Empaque de Rosas — App maestro/detalle (.NET MAUI + SQLite)
 
-**Autor:** Christopher Carrion
-**Asignatura:** Aplicaciones Móviles — Examen Primer Parcial
+**Autor:** Christopher Carrion  
+**Asignatura:** Aplicaciones Móviles — Examen Primer Parcial  
+**Repositorio:** <https://github.com/TeboDev/ExamenPrimerParcialMoviles>
 
 Aplicación móvil que funciona sin conexión a internet para registrar el empaque de cajas de rosas de exportación y el control de calidad en postcosecha.
 
@@ -29,6 +30,25 @@ Plataformas de destino según el sistema operativo (definidas en `ExamenPrimerPa
 | macOS | Android, iOS, Mac Catalyst |
 | Linux | Android |
 
+### 1.1 Descargar el proyecto
+
+El código está en GitHub: <https://github.com/TeboDev/ExamenPrimerParcialMoviles>
+
+**Opción A — con Git** (requiere [Git](https://git-scm.com/downloads)):
+```bash
+git clone https://github.com/TeboDev/ExamenPrimerParcialMoviles.git
+cd ExamenPrimerParcialMoviles
+```
+
+**Opción B — sin Git:** en la página del repositorio pulse **Code → Download ZIP** y descomprima el archivo.
+
+**Opción C — desde el IDE:**
+- Visual Studio: en la ventana de inicio elija **Clonar un repositorio** y pegue la URL.
+- Rider: en la pantalla de bienvenida elija **Clone Repository** (o *File → Open → Get from Version Control*) y pegue la URL.
+- VS Code: `Ctrl/Cmd + Shift + P` → **Git: Clone** y pegue la URL.
+
+En la carpeta descargada está el archivo `ExamenPrimerParcial.sln` (la solución que se abre en el IDE) y la carpeta `ExamenPrimerParcial/` con el proyecto.
+
 ---
 
 ## 2. Windows
@@ -37,7 +57,7 @@ Plataformas de destino según el sistema operativo (definidas en `ExamenPrimerPa
 
 1. Instale Visual Studio Community desde <https://visualstudio.microsoft.com/es/vs/community/>.
 2. En el **Visual Studio Installer** marque la carga de trabajo **«Desarrollo de interfaz de usuario de aplicaciones multiplataforma de .NET» (.NET MAUI)**. Esto instala el SDK de .NET, el Android SDK, el JDK y el emulador.
-3. Abra `ExamenPrimerParcial.sln`.
+3. Descargue el proyecto (ver [1.1](#11-descargar-el-proyecto)) y abra `ExamenPrimerParcial.sln`.
 4. Si aparece el aviso de cargas de trabajo faltantes, acepte instalarlas, o ejecute en una terminal:
    ```powershell
    dotnet workload restore
@@ -57,7 +77,7 @@ Plataformas de destino según el sistema operativo (definidas en `ExamenPrimerPa
    dotnet workload install maui
    ```
 3. En Rider: *Settings → Build, Execution, Deployment → Android* y configure la ruta del **Android SDK** y del **JDK 17**. Si no los tiene, Rider ofrece descargarlos; también puede usar los de Android Studio.
-4. Abra `ExamenPrimerParcial.sln`.
+4. Descargue el proyecto (ver [1.1](#11-descargar-el-proyecto)) y abra `ExamenPrimerParcial.sln`.
 5. En la barra superior elija la configuración de ejecución **ExamenPrimerParcial**, y como destino **Windows** o un emulador/dispositivo **Android** (el administrador de dispositivos está en *Tools → Android → Device Manager*).
 6. Pulse **Run** (Mayús + F10) o **Debug** (Mayús + F9).
 
@@ -84,11 +104,11 @@ En Linux .NET MAUI solo compila para **Android**.
    ```
 5. Para usar el emulador con aceleración, su usuario debe poder acceder a `/dev/kvm` (`sudo usermod -aG kvm $USER` y volver a iniciar sesión).
 6. En Rider: *Settings → Build, Execution, Deployment → Android* → indique `~/Android/Sdk` y la ruta del JDK 17.
-7. Abra `ExamenPrimerParcial.sln`, elija un emulador Android en la barra superior y pulse **Run**.
+7. Descargue el proyecto (ver [1.1](#11-descargar-el-proyecto)) y abra `ExamenPrimerParcial.sln`, elija un emulador Android en la barra superior y pulse **Run**.
 
 Ejecución solo desde terminal:
 ```bash
-cd ExamenPrimerParcial
+cd ExamenPrimerParcialMoviles/ExamenPrimerParcial   # carpeta clonada en el paso 1.1
 dotnet build -f net10.0-android -t:Run
 ```
 
@@ -110,11 +130,11 @@ En macOS se puede ejecutar en **Android**, **iOS (simulador)** y **Mac Catalyst*
    ```
 4. Para Android instale el JDK 17 y el Android SDK (con Android Studio o con Rider).
 5. **Rider:** abra `ExamenPrimerParcial.sln`, elija el destino (*Mac Catalyst*, un simulador de iOS o un emulador Android) y pulse **Run**.
-   **VS Code:** instale la extensión **.NET MAUI** (incluye C# Dev Kit), abra la carpeta del proyecto, elija el destino en la barra de estado y pulse **F5**.
+   **VS Code:** instale la extensión **.NET MAUI** (incluye C# Dev Kit), abra la carpeta descargada en el paso [1.1](#11-descargar-el-proyecto), elija el destino en la barra de estado y pulse **F5**.
 
 Ejecución desde terminal:
 ```bash
-cd ExamenPrimerParcial
+cd ExamenPrimerParcialMoviles/ExamenPrimerParcial   # carpeta clonada en el paso 1.1
 dotnet build -f net10.0-maccatalyst -t:Run   # Mac Catalyst
 dotnet build -f net10.0-ios -t:Run           # Simulador de iOS
 dotnet build -f net10.0-android -t:Run       # Android
